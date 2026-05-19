@@ -1,0 +1,25 @@
+<script>
+  import Navbar from './components/Navbar.svelte';
+  import Inicio from './components/Inicio.svelte';
+  import SobreMi from './components/SobreMi.svelte';
+  import Habilidades from './components/Habilidades.svelte';
+  import Proyectos from './components/Proyectos.svelte';
+  import Contacto from './components/Contacto.svelte';
+  import Footer from './components/Footer.svelte';
+  import './app.css';
+
+  let pagina = 'inicio';
+</script>
+
+<div class="app">
+  <Navbar bind:pagina />
+
+  <main class="contenido">
+    {#if pagina === 'inicio'}      <Inicio />      {/if}
+    {#if pagina === 'sobremi'}     <SobreMi />     {/if}
+    {#if pagina === 'habilidades'} <Habilidades /> {/if}
+    {#if pagina === 'proyectos'}   <Proyectos />   {/if}
+    {#if pagina === 'contacto'}    <Contacto />    {/if}
+    <Footer />
+  </main>
+</div>
